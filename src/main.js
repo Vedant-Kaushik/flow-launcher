@@ -314,7 +314,7 @@ function reconcileBackend() {
     const preferred = backends.find((b) => b.worktree === state.backend.worktree) ?? backends[0]
     if (preferred) {
       setBackend({ status: 'running', worktree: preferred.worktree, port: preferred.port, external: false })
-    } else {
+    } else if (state.backend.status !== 'error') {
       setBackend({ status: 'off', port: null })
     }
   }

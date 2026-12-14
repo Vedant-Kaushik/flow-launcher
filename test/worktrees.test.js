@@ -237,3 +237,13 @@ test('payload rows toggle only the payload, never the flag itself', () => {
     WISPR_FEATURE_FLAG_PAYLOADS: '{"meeting-recorder":{"smartPrompts":false}}',
   })
 })
+
+test('reconcileBackend preserves error status until a backend starts', () => {
+  const app = launcher()
+  app.run("setBackend({ status: 'error', worktree: '/backend', port: null }); lastScan.backends = []; reconcileBackend()")
+  assert.equal(app.run('state.backend.status'), 'error')
+
+  app.run("lastScan.backends = [{ instance: 'aria-flow', port: 8100, worktree: '/backend' }]; reconcileBackend()")
+  assert.equal(app.run('state.backend.status'), 'running')
+  assert.equal(app.run('state.backend.port'), 8100)
+})
